@@ -3,374 +3,513 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b1220">
-  <meta name="description" content="Jackson Digital World — 一个集合历史、地理、游戏与数字创作的独立作品平台。">
+  <meta name="theme-color" content="#101a2d">
+  <meta name="description" content="Jackson Digital World — a personal digital hub for history, geography, games and creative projects.">
   <title>Jackson Digital World</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23101a2d'/%3E%3Cpath d='M15 15h34v8H24v8h21v8H24v10h25v8H15z' fill='%2359d5c2'/%3E%3C/svg%3E">
   <style>
-    :root {
-      color-scheme: dark;
-      --bg: #080e19;
-      --panel: #101a2b;
-      --panel-2: #142238;
-      --line: rgba(170, 196, 230, .15);
-      --text: #edf4ff;
-      --muted: #9aaec8;
-      --blue: #68a9ff;
-      --cyan: #62d6d1;
-      --max: 1160px;
-      --radius: 20px;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
-    body {
-      margin: 0;
-      min-width: 320px;
-      background:
-        radial-gradient(ellipse at 78% 2%, rgba(48, 106, 174, .19), transparent 34rem),
-        radial-gradient(ellipse at 8% 40%, rgba(37, 127, 132, .10), transparent 30rem),
-        var(--bg);
-      color: var(--text);
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
-      line-height: 1.65;
-    }
-    a { color: inherit; text-decoration: none; }
-    button { font: inherit; }
-    .wrap { width: min(var(--max), calc(100% - 40px)); margin: 0 auto; }
-    .topbar {
-      position: sticky; top: 0; z-index: 20;
-      background: rgba(8, 14, 25, .84);
-      border-bottom: 1px solid var(--line);
-      backdrop-filter: blur(16px);
-    }
-    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 22px; }
-    .brand { display: inline-flex; align-items: center; gap: 12px; min-width: 0; }
-    .brand-mark {
-      width: 42px; height: 42px; flex: 0 0 42px; display: grid; place-items: center;
-      border: 1px solid rgba(104,169,255,.5); border-radius: 13px;
-      background: linear-gradient(145deg, rgba(104,169,255,.22), rgba(98,214,209,.10));
-      color: #dcecff; font-size: 13px; font-weight: 850; letter-spacing: -.8px;
-      box-shadow: inset 0 1px rgba(255,255,255,.12);
-    }
-    .brand-name { font-size: 15px; font-weight: 800; letter-spacing: .01em; white-space: nowrap; }
-    .brand-sub { display: block; color: var(--muted); font-size: 10px; font-weight: 600; letter-spacing: .17em; text-transform: uppercase; }
-    .nav-right { display: flex; align-items: center; gap: 20px; }
-    .nav-links { display: flex; align-items: center; gap: 22px; }
-    .nav-links a { color: #c1cee0; font-size: 13px; transition: color .2s ease; }
-    .nav-links a:hover, .nav-links a:focus-visible { color: white; }
-    .language {
-      border: 1px solid var(--line); border-radius: 10px; color: var(--text);
-      background: #101b2b; padding: 8px 10px; font-size: 12px; outline: none;
-    }
-    .menu-button { display: none; border: 1px solid var(--line); border-radius: 10px; background: #101b2b; color: white; padding: 8px 11px; }
-    .hero { padding: 76px 0 52px; overflow: hidden; }
-    .hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 44px; }
-    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: #9dc8ff; font-size: 11px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
-    .eyebrow::before { content: ""; width: 24px; height: 1px; background: var(--cyan); }
-    h1 { margin: 19px 0 18px; max-width: 660px; font-size: clamp(38px, 5.4vw, 66px); line-height: 1.08; letter-spacing: -.055em; }
-    .gradient-text { background: linear-gradient(100deg, #f2f7ff 12%, #8dc1ff 58%, #76e0d3); -webkit-background-clip: text; background-clip: text; color: transparent; }
-    .hero-copy { max-width: 570px; margin: 0; color: #a9bad1; font-size: 16px; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
-    .button { display: inline-flex; justify-content: center; align-items: center; gap: 9px; min-height: 46px; padding: 0 18px; border-radius: 12px; border: 1px solid transparent; font-size: 13px; font-weight: 750; transition: transform .2s ease, border-color .2s ease, background .2s ease; }
-    .button:hover { transform: translateY(-2px); }
-    .button-primary { color: #071321; background: linear-gradient(105deg, #83baff, #75ddd3); box-shadow: 0 10px 30px rgba(70,157,202,.16); }
-    .button-secondary { color: #dce8f8; border-color: var(--line); background: rgba(255,255,255,.025); }
-    .hero-note { display: flex; align-items: center; gap: 9px; margin-top: 25px; color: #8095b0; font-size: 11px; }
-    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: #6bd6b2; box-shadow: 0 0 0 4px rgba(107,214,178,.10); }
-    .visual { min-height: 390px; position: relative; display: grid; place-items: center; }
-    .visual::before { content: ""; position: absolute; inset: 8% 4%; border-radius: 50%; background: radial-gradient(circle, rgba(55,135,195,.18), transparent 66%); filter: blur(12px); }
-    .orbit { width: min(390px, 100%); aspect-ratio: 1; border-radius: 50%; position: relative; display: grid; place-items: center; }
-    .orbit::before, .orbit::after { content: ""; position: absolute; inset: 9%; border: 1px solid rgba(131,184,234,.20); border-radius: 50%; transform: rotate(-25deg) scaleY(.36); }
-    .orbit::after { inset: 1%; transform: rotate(48deg) scaleY(.52); border-color: rgba(98,214,209,.18); }
-    .globe {
-      width: 68%; aspect-ratio: 1; position: relative; overflow: hidden; border-radius: 50%;
-      border: 1px solid rgba(145,198,244,.45);
-      background:
-        radial-gradient(circle at 34% 27%, rgba(116,204,219,.33), transparent 31%),
-        repeating-linear-gradient(0deg, transparent 0 35px, rgba(129,184,232,.13) 36px 37px),
-        repeating-linear-gradient(90deg, transparent 0 35px, rgba(129,184,232,.13) 36px 37px),
-        radial-gradient(circle at 50% 50%, #173756, #0c1c31 72%);
-      box-shadow: 0 0 70px rgba(69,157,211,.16), inset -22px -12px 50px rgba(0,0,0,.45), inset 10px 8px 30px rgba(139,211,240,.13);
-    }
-    .globe::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: repeating-radial-gradient(ellipse at center, transparent 0 33px, rgba(131,184,234,.19) 34px 35px); }
-    .globe::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: linear-gradient(110deg, transparent 37%, rgba(108,190,220,.10) 50%, transparent 66%); }
-    .orbit-label { position: absolute; padding: 9px 12px; border: 1px solid rgba(154,194,231,.20); border-radius: 10px; background: rgba(12,25,42,.82); color: #c4dcf6; font-size: 10px; font-weight: 800; letter-spacing: .12em; box-shadow: 0 12px 30px rgba(0,0,0,.18); }
-    .label-history { top: 18%; left: 1%; }
-    .label-maps { top: 24%; right: -1%; }
-    .label-games { bottom: 18%; left: 4%; }
-    .label-projects { bottom: 12%; right: 0; }
-    .section { padding: 48px 0; }
-    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 23px; }
-    .section-kicker { color: #79cfcf; font-size: 10px; font-weight: 850; letter-spacing: .2em; text-transform: uppercase; }
-    h2 { margin: 7px 0 0; font-size: clamp(25px, 3vw, 34px); line-height: 1.2; letter-spacing: -.035em; }
-    .section-desc { max-width: 470px; margin: 0; color: var(--muted); font-size: 13px; }
-    .feature-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-    .feature-card { min-height: 205px; padding: 21px; position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: linear-gradient(155deg, rgba(22,39,62,.92), rgba(13,24,40,.90)); transition: transform .2s ease, border-color .2s ease; }
-    .feature-card:hover { transform: translateY(-4px); border-color: rgba(112,177,235,.42); }
-    .feature-icon { width: 43px; height: 43px; display: grid; place-items: center; margin-bottom: 23px; border: 1px solid rgba(120,184,231,.22); border-radius: 13px; color: #9ed4ef; background: rgba(98,168,220,.10); }
-    .feature-icon svg { width: 21px; height: 21px; }
-    .feature-card h3 { margin: 0 0 7px; font-size: 16px; }
-    .feature-card p { margin: 0; color: var(--muted); font-size: 12px; }
-    .card-arrow { position: absolute; right: 19px; bottom: 18px; color: #87bdf0; font-size: 18px; }
-    .projects { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: linear-gradient(90deg, rgba(19,35,55,.46), rgba(12,22,37,.28)); }
-    .project-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 13px; }
-    .project { display: flex; align-items: center; gap: 15px; min-width: 0; padding: 17px; border: 1px solid var(--line); border-radius: 15px; background: rgba(13,25,42,.78); }
-    .project-symbol { width: 43px; height: 43px; flex: 0 0 43px; display: grid; place-items: center; border-radius: 12px; color: #a9d2f5; background: rgba(94,157,214,.13); font-size: 12px; font-weight: 900; letter-spacing: -.04em; }
-    .project-info { flex: 1; min-width: 0; }
-    .project-info h3 { margin: 0 0 3px; font-size: 14px; }
-    .project-info p { margin: 0; color: var(--muted); font-size: 11px; }
-    .tag { flex: 0 0 auto; padding: 5px 8px; border: 1px solid rgba(133,171,210,.18); border-radius: 20px; color: #9eb3cc; font-size: 10px; white-space: nowrap; }
-    .download-panel { display: flex; justify-content: space-between; align-items: center; gap: 22px; padding: 26px; border: 1px solid rgba(111,180,218,.22); border-radius: var(--radius); background: linear-gradient(110deg, rgba(22,53,76,.72), rgba(18,34,54,.72)); }
-    .download-panel h3 { margin: 0 0 6px; font-size: 18px; }
-    .download-panel p { margin: 0; max-width: 650px; color: var(--muted); font-size: 12px; }
-    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-    .about-box { padding: 23px; border: 1px solid var(--line); border-radius: var(--radius); background: rgba(16,29,47,.70); }
-    .about-box h3 { margin: 0 0 9px; font-size: 15px; }
-    .about-box p { margin: 0; color: var(--muted); font-size: 12px; }
-    footer { margin-top: 42px; padding: 25px 0 32px; border-top: 1px solid var(--line); color: #7f93ad; font-size: 11px; }
-    .footer-row { display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
-    .footer-brand { color: #c3d5eb; font-weight: 800; }
-    :focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
-    @media (max-width: 900px) {
-      .hero-grid { gap: 12px; }
-      .feature-grid { grid-template-columns: repeat(2, 1fr); }
-      .nav-links { gap: 13px; }
-    }
-    @media (max-width: 680px) {
-      .wrap { width: min(var(--max), calc(100% - 28px)); }
-      .nav { min-height: 68px; }
-      .nav-right { gap: 9px; }
-      .menu-button { display: inline-flex; }
-      .nav-links { display: none; position: absolute; top: 68px; left: 0; right: 0; padding: 13px 20px 18px; flex-direction: column; align-items: stretch; gap: 0; border-bottom: 1px solid var(--line); background: rgba(8,14,25,.98); }
-      .nav-links.open { display: flex; }
-      .nav-links a { padding: 10px 4px; }
-      .hero { padding: 51px 0 30px; }
-      .hero-grid { grid-template-columns: 1fr; }
-      .hero-copy { font-size: 14px; }
-      .visual { min-height: 285px; margin-top: 4px; }
-      .orbit { width: min(290px, 90%); }
-      .label-history { left: -2%; }
-      .label-maps { right: -2%; }
-      .section { padding: 34px 0; }
-      .section-head { display: block; }
-      .section-desc { margin-top: 10px; }
-      .project-list, .about-grid { grid-template-columns: 1fr; }
-      .download-panel { align-items: flex-start; flex-direction: column; padding: 21px; }
-    }
-    @media (max-width: 420px) {
-      .brand-name { font-size: 13px; }
-      .brand-mark { width: 38px; height: 38px; flex-basis: 38px; }
-      .language { padding: 7px 7px; max-width: 94px; }
-      .feature-grid { gap: 9px; }
-      .feature-card { min-height: 190px; padding: 15px; }
-      .feature-icon { margin-bottom: 17px; }
-      .tag { display: none; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
-    }
+
+:root {
+  --bg: #f4f6f8;
+  --surface: #ffffff;
+  --surface-2: #edf1f4;
+  --ink: #172235;
+  --muted: #6b7788;
+  --line: #dce3e9;
+  --navy: #101a2d;
+  --navy-2: #172841;
+  --teal: #5bd5c2;
+  --teal-dark: #159b91;
+  --orange: #f0a45b;
+  --shadow: 0 18px 48px rgba(26, 42, 62, .09);
+  --radius: 20px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: Manrope, "Noto Sans SC", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+.site-shell { max-width: 1480px; margin: 0 auto; min-height: 100vh; background: var(--bg); overflow: hidden; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+.skip-link { position: absolute; left: 12px; top: -60px; background: var(--teal); color: var(--navy); padding: 10px 14px; z-index: 99; border-radius: 8px; }
+.skip-link:focus { top: 12px; }
+.topbar { height: 82px; padding: 0 clamp(20px, 5vw, 76px); display: flex; align-items: center; justify-content: space-between; gap: 28px; background: var(--surface); border-bottom: 1px solid var(--line); position: relative; z-index: 10; }
+.brand { display: inline-flex; align-items: center; gap: 11px; flex: 0 0 auto; }
+.brand-mark { width: 43px; height: 43px; display: grid; place-items: center; background: var(--navy); color: var(--teal); border-radius: 12px; font: 800 12px/1 Manrope, sans-serif; letter-spacing: -.5px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); }
+.brand-copy { display: flex; flex-direction: column; gap: 3px; color: var(--navy); line-height: 1; }
+.brand-copy strong { font-size: 12px; letter-spacing: 2.1px; font-weight: 800; }
+.brand-copy small { font: 9px "DM Mono", monospace; letter-spacing: 2.6px; color: #7b8795; }
+.main-nav { display: flex; align-items: center; gap: clamp(8px, 1.5vw, 24px); margin: 0 auto; }
+.nav-link { border: 0; background: transparent; padding: 10px 4px; color: #667386; font-size: 13px; font-weight: 700; position: relative; transition: color .2s ease; }
+.nav-link:hover, .nav-link.active { color: var(--navy); }
+.nav-link.active::after { content: ""; position: absolute; left: 4px; right: 4px; bottom: 2px; height: 2px; background: var(--teal-dark); border-radius: 2px; }
+.top-actions { display: flex; align-items: center; gap: 10px; }
+.language-wrap select { appearance: none; border: 1px solid var(--line); border-radius: 9px; padding: 9px 28px 9px 11px; background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236b7788' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 9px center; color: var(--ink); font-size: 11px; outline: none; }
+.icon-button { width: 37px; height: 37px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); display: grid; place-items: center; color: var(--ink); }
+.icon-button svg { width: 17px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.menu-toggle { display: none; border: 0; background: transparent; padding: 8px; }
+.menu-toggle span { display: block; width: 22px; height: 2px; background: var(--ink); margin: 5px; border-radius: 2px; }
+
+.hero { min-height: 478px; background: var(--navy); color: #fff; position: relative; overflow: hidden; padding: 76px clamp(24px, 7vw, 106px) 58px; display: flex; align-items: center; }
+.hero-grid { position: absolute; inset: 0; opacity: .22; background-image: linear-gradient(rgba(128,166,190,.16) 1px, transparent 1px), linear-gradient(90deg, rgba(128,166,190,.16) 1px, transparent 1px); background-size: 58px 58px; mask-image: linear-gradient(90deg, transparent, #000 30%, #000 80%, transparent); }
+.hero::before { content: ""; position: absolute; width: 700px; height: 700px; border-radius: 50%; border: 1px solid rgba(91,213,194,.13); right: -230px; top: -300px; box-shadow: 0 0 0 58px rgba(91,213,194,.025), 0 0 0 116px rgba(91,213,194,.02); }
+.hero-content { position: relative; z-index: 2; width: min(580px, 58%); }
+.eyebrow { color: var(--teal); display: flex; align-items: center; gap: 10px; letter-spacing: 1.8px; font: 10px "DM Mono", monospace; margin-bottom: 24px; }
+.pulse-dot, .footer-status-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 0 4px rgba(91,213,194,.13); }
+.hero h1 { margin: 0; font-family: "Noto Sans SC", Manrope, sans-serif; font-size: clamp(38px, 5.2vw, 66px); line-height: 1.18; letter-spacing: -2.4px; font-weight: 900; }
+.hero h1 em { font-style: normal; color: var(--teal); display: block; }
+.hero-subtitle { color: #b5c1d0; font-size: 14px; line-height: 1.9; max-width: 480px; margin: 22px 0 28px; }
+.hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.button { border-radius: 9px; padding: 13px 18px; font-size: 12px; font-weight: 800; border: 1px solid transparent; display: inline-flex; align-items: center; gap: 18px; transition: transform .2s ease, background .2s ease; }
+.button:hover { transform: translateY(-2px); }
+.button-primary { background: var(--teal); color: #10233a; }
+.button-primary:hover { background: #7be3d3; }
+.button-arrow { font-size: 17px; line-height: 10px; }
+.button-ghost { color: #e5edf5; border-color: rgba(217,230,242,.25); background: rgba(255,255,255,.035); }
+.button-ghost:hover { background: rgba(255,255,255,.1); }
+.hero-meta { margin-top: 43px; display: flex; align-items: center; gap: 12px; font: 9px "DM Mono", monospace; color: #8797aa; letter-spacing: 1.2px; }
+.meta-line { width: 32px; height: 1px; background: var(--teal); }
+.hero-art { position: absolute; width: 440px; height: 370px; right: clamp(26px, 8vw, 116px); top: 51px; z-index: 1; }
+.globe { position: absolute; width: 225px; height: 225px; border-radius: 50%; left: 105px; top: 71px; overflow: hidden; border: 1px solid rgba(91,213,194,.7); background: radial-gradient(circle at 34% 28%, rgba(101,204,192,.35), rgba(27,86,111,.25) 33%, rgba(11,35,59,.9) 72%); box-shadow: 0 0 60px rgba(65,190,176,.18), inset -28px -13px 48px rgba(1,8,22,.55); }
+.globe::before { content: ""; position: absolute; inset: 26px 38px; border-radius: 44% 56% 53% 47% / 42% 42% 58% 58%; background: rgba(91,213,194,.22); clip-path: polygon(14% 12%, 40% 0, 59% 16%, 83% 13%, 100% 32%, 81% 48%, 74% 68%, 55% 76%, 44% 100%, 29% 82%, 13% 67%, 0 40%); filter: blur(1px); }
+.globe::after { content: ""; position: absolute; width: 100%; height: 100%; background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,.08), transparent 58%); border-radius: 50%; }
+.globe-longitude { position: absolute; inset: 0 55px; border: 1px solid rgba(91,213,194,.3); border-radius: 50%; }
+.globe-latitude { position: absolute; left: 0; right: 0; top: 75px; height: 76px; border-top: 1px solid rgba(91,213,194,.3); border-bottom: 1px solid rgba(91,213,194,.3); border-radius: 50%; }
+.globe-highlight { position: absolute; top: 35px; left: 35px; width: 56px; height: 56px; border-radius: 50%; background: rgba(255,255,255,.13); filter: blur(16px); }
+.orbit { position: absolute; border: 1px solid rgba(91,213,194,.22); border-radius: 50%; transform: rotate(-27deg); }
+.orbit-one { width: 400px; height: 170px; top: 101px; left: 18px; }
+.orbit-two { width: 330px; height: 280px; top: 44px; left: 53px; transform: rotate(49deg); border-color: rgba(240,164,91,.2); }
+.orbit-label { position: absolute; font: 9px "DM Mono", monospace; color: #aec1d0; letter-spacing: 1px; display: flex; align-items: center; gap: 7px; }
+.orbit-label i { width: 6px; height: 6px; background: var(--teal); border-radius: 50%; box-shadow: 0 0 12px var(--teal); }
+.label-one { top: 42px; left: 87px; }.label-two { top: 269px; right: 18px; }.label-three { bottom: 12px; left: 95px; }.label-three i { background: var(--orange); box-shadow: 0 0 12px var(--orange); }
+.coordinate { position: absolute; top: 292px; left: 270px; color: #71889d; font: 8px/1.8 "DM Mono", monospace; letter-spacing: 1px; }
+.hero-bottom { position: absolute; bottom: 20px; left: clamp(24px, 7vw, 106px); right: clamp(24px, 7vw, 106px); display: flex; justify-content: space-between; font: 8px "DM Mono", monospace; color: #6f8398; letter-spacing: 1.6px; }
+
+.search-section { padding: 31px clamp(24px, 7vw, 106px); display: flex; align-items: center; gap: 40px; background: var(--surface); border-bottom: 1px solid var(--line); }
+.search-intro { min-width: 170px; display: flex; flex-direction: column; gap: 5px; }
+.section-kicker { font: 9px "DM Mono", monospace; color: var(--teal-dark); letter-spacing: 1.8px; text-transform: uppercase; }
+.search-intro strong { font-family: "Noto Sans SC", sans-serif; font-size: 16px; }
+.search-box-wrap { position: relative; flex: 1; max-width: 660px; }
+.search-box-wrap input { width: 100%; height: 48px; padding: 0 72px 0 45px; border: 1px solid var(--line); border-radius: 10px; outline: none; color: var(--ink); background: var(--bg); font-size: 12px; transition: border .2s, box-shadow .2s; }
+.search-box-wrap input:focus { border-color: var(--teal-dark); box-shadow: 0 0 0 3px rgba(21,155,145,.1); }
+.search-box-wrap input::placeholder { color: #9aa5b1; }
+.search-icon { width: 18px; position: absolute; top: 15px; left: 16px; fill: none; stroke: #8793a1; stroke-width: 1.8; stroke-linecap: round; }
+.search-box-wrap kbd { position: absolute; top: 16px; right: 15px; color: #9aa5b1; border: 1px solid var(--line); padding: 3px 5px; border-radius: 4px; font: 8px "DM Mono", monospace; }
+.search-results { position: absolute; z-index: 8; left: 0; right: 0; top: 54px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); border-radius: 12px; padding: 7px; max-height: 320px; overflow: auto; }
+.search-result { width: 100%; text-align: left; background: transparent; border: 0; border-radius: 8px; padding: 11px 12px; display: flex; justify-content: space-between; gap: 16px; color: var(--ink); font-size: 12px; }
+.search-result:hover { background: var(--surface-2); }.search-result small { color: var(--muted); }
+.no-results { padding: 14px; font-size: 12px; color: var(--muted); }
+.page-content { padding: 66px clamp(24px, 7vw, 106px) 86px; min-height: 490px; }
+.section-heading { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 27px; }
+.section-heading h2 { font-family: "Noto Sans SC", sans-serif; font-size: clamp(25px, 3vw, 34px); margin: 8px 0 0; letter-spacing: -1px; }
+.section-heading p { color: var(--muted); font-size: 12px; line-height: 1.8; max-width: 420px; margin: 0; }
+.section-label { color: var(--teal-dark); font: 9px "DM Mono", monospace; letter-spacing: 1.8px; text-transform: uppercase; }
+.feature-grid { display: grid; grid-template-columns: 1.35fr 1fr 1fr; gap: 16px; }
+.feature-card { border: 1px solid var(--line); background: var(--surface); border-radius: var(--radius); padding: 24px; min-height: 198px; position: relative; overflow: hidden; transition: transform .2s, box-shadow .2s, border .2s; }
+.feature-card:hover, .project-card:hover, .info-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: rgba(21,155,145,.4); }
+.feature-card.primary-feature { background: var(--navy-2); color: #fff; border-color: var(--navy-2); }
+.feature-card.primary-feature::after { content: ""; position: absolute; width: 190px; height: 190px; right: -65px; bottom: -85px; border: 1px solid rgba(91,213,194,.3); border-radius: 50%; box-shadow: 0 0 0 25px rgba(91,213,194,.04), 0 0 0 50px rgba(91,213,194,.03); }
+.card-index { font: 9px "DM Mono", monospace; letter-spacing: 1.4px; color: var(--teal-dark); }
+.primary-feature .card-index { color: var(--teal); }
+.card-symbol { position: absolute; right: 22px; top: 21px; font: 800 13px "DM Mono", monospace; color: #96a6b5; border: 1px solid var(--line); border-radius: 9px; padding: 7px 8px; }
+.primary-feature .card-symbol { color: var(--teal); border-color: rgba(91,213,194,.25); }
+.feature-card h3 { font-family: "Noto Sans SC", sans-serif; font-size: 19px; margin: 28px 0 9px; }
+.feature-card p { color: var(--muted); font-size: 11px; line-height: 1.8; max-width: 310px; margin: 0; }
+.primary-feature p { color: #b3c0cf; }
+.card-link { display: inline-flex; gap: 10px; align-items: center; margin-top: 20px; font-size: 10px; font-weight: 800; color: var(--teal-dark); }
+.primary-feature .card-link { color: var(--teal); }
+.card-link b { font-size: 16px; font-weight: 400; }
+.section-spacer { height: 64px; }
+.project-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.project-card, .info-card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 22px; transition: transform .2s, box-shadow .2s, border .2s; }
+.project-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.project-code { width: 39px; height: 39px; display: grid; place-items: center; border-radius: 11px; background: var(--surface-2); color: var(--teal-dark); font: 800 10px "DM Mono", monospace; }
+.status { border-radius: 30px; padding: 5px 9px; font: 8px "DM Mono", monospace; letter-spacing: .6px; color: #9a6a2f; background: #fff3e5; }
+.status.active { color: #168276; background: #e1f6f1; }
+.project-card h3, .info-card h3 { font-family: "Noto Sans SC", sans-serif; font-size: 16px; margin: 18px 0 8px; }
+.project-card p, .info-card p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.85; }
+.project-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 18px; }
+.project-tags span { font: 8px "DM Mono", monospace; color: #718092; background: var(--surface-2); border-radius: 5px; padding: 5px 7px; }
+.text-link { display: inline-flex; align-items: center; gap: 8px; border: 0; background: transparent; color: var(--teal-dark); font-size: 10px; font-weight: 800; margin-top: 18px; padding: 0; }
+.text-link:hover { color: var(--ink); }
+.stats-strip { margin-top: 62px; padding: 24px 28px; background: var(--surface-2); border-radius: 15px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.stat-item { display: flex; align-items: center; gap: 12px; }.stat-number { color: var(--teal-dark); font: 500 26px "DM Mono", monospace; }.stat-label { font-size: 10px; color: var(--muted); line-height: 1.5; }
+.timeline { border-left: 1px solid #cbd7dc; margin: 18px 0 0 7px; padding-left: 28px; display: grid; gap: 14px; }
+.timeline-item { position: relative; padding: 17px 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 13px; }
+.timeline-item::before { content: ""; position: absolute; left: -34px; top: 23px; width: 9px; height: 9px; border-radius: 50%; background: var(--teal-dark); border: 3px solid var(--bg); box-shadow: 0 0 0 1px var(--teal-dark); }
+.timeline-year { font: 10px "DM Mono", monospace; color: var(--teal-dark); letter-spacing: 1px; }.timeline-item h3 { margin: 7px 0 5px; font: 700 15px "Noto Sans SC", sans-serif; }.timeline-item p { color: var(--muted); font-size: 11px; line-height: 1.8; margin: 0; }
+.info-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+.info-card .mini-label { font: 8px "DM Mono", monospace; color: var(--teal-dark); letter-spacing: 1px; }
+.note-panel { margin-top: 25px; padding: 20px 22px; border-left: 3px solid var(--orange); background: var(--surface-2); color: var(--muted); font-size: 11px; line-height: 1.8; border-radius: 0 10px 10px 0; }
+.empty-download { padding: 34px; border: 1px dashed #b9c6cf; border-radius: 16px; background: var(--surface); text-align: center; }
+.empty-download .download-icon { margin: 0 auto 14px; width: 48px; height: 48px; border-radius: 13px; display: grid; place-items: center; background: var(--surface-2); color: var(--teal-dark); font-size: 22px; }
+.empty-download h3 { margin: 0 0 8px; font: 700 16px "Noto Sans SC", sans-serif; }.empty-download p { margin: 0 auto; max-width: 520px; color: var(--muted); font-size: 11px; line-height: 1.8; }
+.download-row { margin-top: 18px; display: flex; align-items: center; justify-content: space-between; gap: 20px; border: 1px solid var(--line); border-radius: 12px; padding: 15px 18px; background: var(--surface); }.download-name { display: flex; align-items: center; gap: 12px; }.file-badge { background: #e4f5f2; color: var(--teal-dark); border-radius: 7px; padding: 8px; font: 9px "DM Mono", monospace; }.download-name strong { display: block; font-size: 11px; }.download-name small { color: var(--muted); font-size: 9px; }
+.about-layout { display: grid; grid-template-columns: 1.3fr .7fr; gap: 18px; }.about-main { background: var(--navy-2); color: white; border-radius: 18px; padding: 32px; }.about-main h3 { font: 700 22px "Noto Sans SC", sans-serif; margin: 0 0 12px; }.about-main p { color: #bdc9d6; font-size: 12px; line-height: 2; margin: 0; }.about-side { display: grid; gap: 12px; }.about-side .info-card { padding: 18px; }.about-side .info-card h3 { margin-top: 8px; }
+.footer { background: #0c1525; color: #e7eef5; padding: 34px clamp(24px, 7vw, 106px) 20px; }.footer-top { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-bottom: 30px; border-bottom: 1px solid rgba(220,232,242,.12); }.footer-brand .brand-copy { color: #fff; }.footer-brand .brand-mark { background: #1a2b42; }.footer-top p { color: #8091a5; font-size: 10px; margin: 0; }.back-top { border: 0; background: transparent; display: inline-flex; align-items: center; gap: 12px; color: #a6b4c3; font-size: 10px; }.back-top b { display: grid; place-items: center; width: 27px; height: 27px; border: 1px solid #3a4b60; border-radius: 50%; font-size: 15px; font-weight: 400; }.footer-bottom { padding-top: 18px; display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; color: #687a8f; font: 8px "DM Mono", monospace; letter-spacing: .5px; }.footer-status-dot { width: 5px; height: 5px; margin-right: 6px; vertical-align: 1px; }
+
+body.light-theme { --bg: #f4f6f8; }
+body.dark-theme { --bg: #101a2b; --surface: #172338; --surface-2: #1d2b40; --ink: #e7edf4; --muted: #9baabd; --line: #2b3a50; --shadow: 0 18px 48px rgba(0,0,0,.24); }
+body.dark-theme .topbar, body.dark-theme .search-section { background: #131f32; }
+body.dark-theme .brand-copy, body.dark-theme .nav-link:hover, body.dark-theme .nav-link.active { color: #edf4f8; }
+body.dark-theme .language-wrap select, body.dark-theme .icon-button { background-color: #172338; color: var(--ink); }
+body.dark-theme .search-box-wrap input { background: #101a2b; color: var(--ink); }
+body.dark-theme .feature-card:not(.primary-feature) .card-symbol { border-color: var(--line); }
+body.dark-theme .feature-card:not(.primary-feature) { background: #172338; }
+body.dark-theme .stats-strip, body.dark-theme .note-panel { background: #1d2b40; }
+body.dark-theme .timeline-item, body.dark-theme .project-card, body.dark-theme .info-card, body.dark-theme .download-row, body.dark-theme .empty-download { background: #172338; }
+body.dark-theme .project-tags span { background: #24344b; color: #aebdcd; }
+body.dark-theme .download-name strong { color: var(--ink); }
+body.dark-theme .file-badge { background: #203f46; }
+
+@media (max-width: 980px) {
+  .topbar { gap: 15px; }.main-nav { gap: 10px; }.nav-link { font-size: 11px; }
+  .hero-art { right: 5px; transform: scale(.83); transform-origin: center right; opacity: .82; }
+  .hero-content { width: 62%; }.feature-grid { grid-template-columns: 1fr 1fr; }.primary-feature { grid-column: span 2; }.project-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 700px) {
+  .topbar { height: 70px; padding: 0 19px; justify-content: flex-start; }.brand-mark { width: 39px; height: 39px; }.menu-toggle { display: block; order: 3; margin-left: auto; }.top-actions { order: 2; margin-left: auto; }.main-nav { display: none; position: absolute; left: 0; right: 0; top: 70px; padding: 12px 19px 18px; background: var(--surface); border-bottom: 1px solid var(--line); box-shadow: var(--shadow); flex-direction: column; align-items: stretch; gap: 0; }.main-nav.open { display: flex; }.nav-link { text-align: left; padding: 12px 5px; font-size: 13px; }.nav-link.active::after { left: auto; right: 6px; top: 50%; bottom: auto; width: 6px; height: 6px; border-radius: 50%; }
+  .hero { min-height: 470px; padding: 58px 25px 65px; align-items: flex-start; }.hero-content { width: 100%; }.hero h1 { font-size: clamp(39px, 10vw, 56px); }.hero-subtitle { max-width: 430px; font-size: 12px; }.hero-art { right: -168px; top: 180px; transform: scale(.72); opacity: .35; }.hero-meta { margin-top: 30px; }.hero-bottom { left: 25px; right: 25px; }
+  .search-section { padding: 23px 25px; display: block; }.search-intro { margin-bottom: 13px; }.search-box-wrap { max-width: none; }
+  .page-content { padding: 48px 25px 64px; }.section-heading { align-items: flex-start; flex-direction: column; gap: 9px; }.section-heading p { max-width: 100%; }.feature-grid, .project-grid, .info-grid { grid-template-columns: 1fr; }.primary-feature { grid-column: auto; }.feature-card { min-height: 176px; }.section-spacer { height: 46px; }.stats-strip { grid-template-columns: 1fr; gap: 15px; }.about-layout { grid-template-columns: 1fr; }.footer { padding: 28px 25px 18px; }.footer-top { align-items: flex-start; flex-wrap: wrap; }.footer-top p { order: 3; width: 100%; }.footer-bottom { line-height: 1.8; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; } }
+
   </style>
+
 </head>
 <body>
-  <header class="topbar">
-    <div class="wrap nav">
-      <a class="brand" href="#home" aria-label="Jackson Digital World home">
+  <a class="skip-link" href="#main" data-i18n="skip">跳到主要内容</a>
+  <div class="site-shell">
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="Jackson Digital World home" data-page-link="home">
         <span class="brand-mark">JDW</span>
-        <span class="brand-name">Jackson Digital World<span class="brand-sub">Explore · Learn · Create</span></span>
+        <span class="brand-copy"><strong>JACKSON</strong><small>DIGITAL WORLD</small></span>
       </a>
-      <div class="nav-right">
-        <nav class="nav-links" id="navLinks" aria-label="Main navigation">
-          <a href="#discover" data-i18n="navDiscover">探索</a>
-          <a href="#projects" data-i18n="navProjects">作品</a>
-          <a href="#downloads" data-i18n="navDownloads">下载</a>
-          <a href="#about" data-i18n="navAbout">关于</a>
-        </nav>
-        <select class="language" id="language" aria-label="Select language">
-          <option value="zh">简体中文</option>
-          <option value="en">English</option>
-          <option value="id">Bahasa</option>
-        </select>
-        <button class="menu-button" id="menuButton" type="button" aria-expanded="false" aria-controls="navLinks" data-i18n="menu">菜单</button>
-      </div>
-    </div>
-  </header>
 
-  <main>
-    <section class="hero" id="home">
-      <div class="wrap hero-grid">
-        <div>
-          <div class="eyebrow" data-i18n="eyebrow">独立数字作品平台 · 0.1.0</div>
-          <h1><span data-i18n="heroLine1">探索世界，</span><br><span class="gradient-text" data-i18n="heroLine2">创造数字作品。</span></h1>
-          <p class="hero-copy" data-i18n="heroCopy">欢迎来到 Jackson Digital World。这里汇集历史、地理、游戏与数字创作项目。我们从小小的作品开始，持续记录灵感、学习与创造。</p>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+        <button class="nav-link active" data-page="home" data-i18n="nav_home">首页</button>
+        <button class="nav-link" data-page="history" data-i18n="nav_history">历史</button>
+        <button class="nav-link" data-page="geography" data-i18n="nav_geography">地理</button>
+        <button class="nav-link" data-page="games" data-i18n="nav_games">游戏</button>
+        <button class="nav-link" data-page="downloads" data-i18n="nav_downloads">下载</button>
+        <button class="nav-link" data-page="about" data-i18n="nav_about">关于</button>
+      </nav>
+
+      <div class="top-actions">
+        <label class="language-wrap">
+          <span class="sr-only" data-i18n="language_label">语言</span>
+          <select id="languageSelect" aria-label="Language">
+            <option value="zh">中文</option>
+            <option value="en">English</option>
+            <option value="id">Bahasa Indonesia</option>
+          </select>
+        </label>
+        <button class="icon-button" id="themeToggle" aria-label="Toggle color theme" title="Toggle theme">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.3A8.7 8.7 0 0 1 8.7 3.8 8.8 8.8 0 1 0 20.2 15.3Z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <section class="hero" id="hero">
+        <div class="hero-grid"></div>
+        <div class="hero-content">
+          <div class="eyebrow"><span class="pulse-dot"></span><span data-i18n="hero_eyebrow">个人数字空间 · 持续建设中</span></div>
+          <h1><span data-i18n="hero_title_a">探索知识，</span><em data-i18n="hero_title_b">创造世界。</em></h1>
+          <p class="hero-subtitle" data-i18n="hero_subtitle">一个汇集历史、地理、游戏与创意项目的数字空间。欢迎来到 Jackson Digital World。</p>
           <div class="hero-actions">
-            <a class="button button-primary" href="#discover"><span data-i18n="exploreButton">开始探索</span> <span aria-hidden="true">↗</span></a>
-            <a class="button button-secondary" href="#projects" data-i18n="projectsButton">查看作品</a>
+            <button class="button button-primary" data-page="games"><span data-i18n="hero_cta_primary">探索项目</span><span class="button-arrow">↗</span></button>
+            <button class="button button-ghost" data-page="about" data-i18n="hero_cta_secondary">了解 JDW</button>
           </div>
-          <div class="hero-note"><span class="status-dot"></span><span data-i18n="heroNote">持续建设中 · 第一版网站</span></div>
+          <div class="hero-meta"><span class="meta-line"></span><span data-i18n="hero_meta">独立创作 · 免费访问 · 持续更新</span></div>
         </div>
-        <div class="visual" aria-hidden="true">
-          <div class="orbit">
-            <div class="globe"></div>
-            <span class="orbit-label label-history">HISTORY</span>
-            <span class="orbit-label label-maps">GEOGRAPHY</span>
-            <span class="orbit-label label-games">GAMES</span>
-            <span class="orbit-label label-projects">CREATION</span>
-          </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+          <div class="globe"><div class="globe-longitude"></div><div class="globe-latitude"></div><div class="globe-highlight"></div></div>
+          <div class="orbit-label label-one"><i></i><span>HISTORY</span></div>
+          <div class="orbit-label label-two"><i></i><span>GEOGRAPHY</span></div>
+          <div class="orbit-label label-three"><i></i><span>CREATION</span></div>
+          <div class="coordinate">01° 00′ N<br>101° 26′ E</div>
         </div>
+        <div class="hero-bottom"><span>JACKSON DIGITAL WORLD</span><span>EST. 2026</span></div>
+      </section>
+
+      <section class="search-section" aria-label="Site search">
+        <div class="search-intro"><span class="section-kicker" data-i18n="search_kicker">快速查找</span><strong data-i18n="search_title">你想探索什么？</strong></div>
+        <div class="search-box-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
+          <input id="siteSearch" type="search" autocomplete="off" placeholder="搜索历史、地理、游戏或项目……" data-i18n-placeholder="search_placeholder">
+          <kbd>ENTER</kbd>
+          <div class="search-results" id="searchResults" hidden></div>
+        </div>
+      </section>
+
+      <div id="pageContent" class="page-content" aria-live="polite"></div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-top">
+        <a class="brand footer-brand" href="#home" data-page-link="home"><span class="brand-mark">JDW</span><span class="brand-copy"><strong>JACKSON</strong><small>DIGITAL WORLD</small></span></a>
+        <p data-i18n="footer_note">让好奇心连接知识，让创意变成作品。</p>
+        <button class="back-top" id="backTop"><span data-i18n="back_top">返回顶部</span><b>↑</b></button>
       </div>
-    </section>
-
-    <section class="section" id="discover">
-      <div class="wrap">
-        <div class="section-head">
-          <div><div class="section-kicker" data-i18n="discoverKicker">DISCOVER</div><h2 data-i18n="discoverTitle">发现平台内容</h2></div>
-          <p class="section-desc" data-i18n="discoverDesc">从历史资料到互动地图，从原创游戏到数字工具。这里会逐步加入新的内容。</p>
-        </div>
-        <div class="feature-grid">
-          <a class="feature-card" href="#projects">
-            <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5z"/><path d="M4 6h13M8 9h8M8 13h7M8 16h5"/></svg></span>
-            <h3 data-i18n="historyTitle">历史档案</h3><p data-i18n="historyDesc">历史事件、人物、国家与专题学习资料。</p><span class="card-arrow" aria-hidden="true">↗</span>
-          </a>
-          <a class="feature-card" href="#projects">
-            <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>
-            <h3 data-i18n="geoTitle">地理与地图</h3><p data-i18n="geoDesc">世界地理、历史疆域与地图项目。</p><span class="card-arrow" aria-hidden="true">↗</span>
-          </a>
-          <a class="feature-card" href="#projects">
-            <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12a3 3 0 0 1 2.9 2.2l1 4A2.3 2.3 0 0 1 19.7 17H17l-2-2H9l-2 2H4.3A2.3 2.3 0 0 1 2.1 14.2l1-4A3 3 0 0 1 6 8Z"/><path d="M7 11v4M5 13h4M16 12h.01M19 14h.01"/></svg></span>
-            <h3 data-i18n="gamesTitle">游戏中心</h3><p data-i18n="gamesDesc">原创小游戏、模拟器与正在开发的项目。</p><span class="card-arrow" aria-hidden="true">↗</span>
-          </a>
-          <a class="feature-card" href="#downloads">
-            <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 16v4h16v-4"/></svg></span>
-            <h3 data-i18n="downloadsTitle">下载中心</h3><p data-i18n="downloadsDesc">集中整理公开发布的 PPT、PDF 与项目文件。</p><span class="card-arrow" aria-hidden="true">↗</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <section class="section projects" id="projects">
-      <div class="wrap">
-        <div class="section-head">
-          <div><div class="section-kicker" data-i18n="projectsKicker">OUR WORK</div><h2 data-i18n="projectsTitle">正在建设的作品</h2></div>
-          <p class="section-desc" data-i18n="projectsDesc">这里展示项目方向和进度。项目尚未公开时，不会显示虚假的下载或游玩按钮。</p>
-        </div>
-        <div class="project-list">
-          <article class="project"><div class="project-symbol">WWII</div><div class="project-info"><h3 data-i18n="projectWwii">第二次世界大战历史资料</h3><p data-i18n="projectWwiiDesc">历史时间线、地图与学习演示文稿</p></div><span class="tag" data-i18n="statusPlanning">制作中</span></article>
-          <article class="project"><div class="project-symbol">XP</div><div class="project-info"><h3>Windows XP Remastered</h3><p data-i18n="projectXpDesc">以网页呈现的 Windows 风格模拟体验</p></div><span class="tag" data-i18n="statusDev">开发中</span></article>
-          <article class="project"><div class="project-symbol">PC</div><div class="project-info"><h3 data-i18n="projectPc">PC Builder</h3><p data-i18n="projectPcDesc">电脑配置与模拟装机项目</p></div><span class="tag" data-i18n="statusPlanning">规划中</span></article>
-          <article class="project"><div class="project-symbol">SIM</div><div class="project-info"><h3 data-i18n="projectFlight">飞行模拟项目</h3><p data-i18n="projectFlightDesc">航空、机场与驾驶舱体验构想</p></div><span class="tag" data-i18n="statusPlanning">规划中</span></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="downloads">
-      <div class="wrap">
-        <div class="download-panel">
-          <div><div class="section-kicker" data-i18n="downloadKicker">DOWNLOAD LIBRARY</div><h3 data-i18n="downloadTitle">作品发布后，会在这里找到。</h3><p data-i18n="downloadDesc">下载区正在整理中。每个文件发布时都会附上版本、文件说明和必要的来源信息；目前还没有正式发布的下载文件。</p></div>
-          <a class="button button-secondary" href="#about" data-i18n="learnMore">了解平台</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="about">
-      <div class="wrap">
-        <div class="section-head"><div><div class="section-kicker" data-i18n="aboutKicker">ABOUT JDW</div><h2 data-i18n="aboutTitle">关于 Jackson Digital World</h2></div></div>
-        <div class="about-grid">
-          <div class="about-box"><h3 data-i18n="aboutMissionTitle">一个持续成长的个人项目</h3><p data-i18n="aboutMission">Jackson Digital World 是一个独立的数字作品平台，用来分享历史与地理学习内容、原创游戏构想、网页模拟器和其他数字创作。</p></div>
-          <div class="about-box"><h3 data-i18n="aboutNoticeTitle">内容说明</h3><p data-i18n="aboutNotice">本站为个人独立项目，并非官方教材或专业历史机构。资料会尽量注明来源；第三方商标、游戏与作品仍归其各自权利人所有。</p></div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="wrap footer-row">
-      <div><span class="footer-brand">JACKSON DIGITAL WORLD</span><br><span data-i18n="footerLine">探索 · 学习 · 创造</span></div>
-      <div>Version 0.1.0 · <span data-i18n="footerRights">独立数字作品平台</span></div>
-    </div>
-  </footer>
-
+      <div class="footer-bottom"><span>© <span id="year"></span> Jackson Digital World</span><span><span class="footer-status-dot"></span><span data-i18n="footer_status">网站持续建设中</span></span><span>V0.2.0 · DIGITAL WORLD EXPANSION</span></div>
+    </footer>
+  </div>
   <script>
-    const translations = {
-      zh: {
-        navDiscover:"探索", navProjects:"作品", navDownloads:"下载", navAbout:"关于", menu:"菜单",
-        eyebrow:"独立数字作品平台 · 0.1.0", heroLine1:"探索世界，", heroLine2:"创造数字作品。",
-        heroCopy:"欢迎来到 Jackson Digital World。这里汇集历史、地理、游戏与数字创作项目。我们从小小的作品开始，持续记录灵感、学习与创造。",
-        exploreButton:"开始探索", projectsButton:"查看作品", heroNote:"持续建设中 · 第一版网站",
-        discoverKicker:"DISCOVER", discoverTitle:"发现平台内容", discoverDesc:"从历史资料到互动地图，从原创游戏到数字工具。这里会逐步加入新的内容。",
-        historyTitle:"历史档案", historyDesc:"历史事件、人物、国家与专题学习资料。", geoTitle:"地理与地图", geoDesc:"世界地理、历史疆域与地图项目。",
-        gamesTitle:"游戏中心", gamesDesc:"原创小游戏、模拟器与正在开发的项目。", downloadsTitle:"下载中心", downloadsDesc:"集中整理公开发布的 PPT、PDF 与项目文件。",
-        projectsKicker:"OUR WORK", projectsTitle:"正在建设的作品", projectsDesc:"这里展示项目方向和进度。项目尚未公开时，不会显示虚假的下载或游玩按钮。",
-        projectWwii:"第二次世界大战历史资料", projectWwiiDesc:"历史时间线、地图与学习演示文稿", projectXpDesc:"以网页呈现的 Windows 风格模拟体验",
-        projectPc:"PC Builder", projectPcDesc:"电脑配置与模拟装机项目", projectFlight:"飞行模拟项目", projectFlightDesc:"航空、机场与驾驶舱体验构想",
-        statusPlanning:"规划中", statusDev:"开发中", downloadKicker:"DOWNLOAD LIBRARY", downloadTitle:"作品发布后，会在这里找到。",
-        downloadDesc:"下载区正在整理中。每个文件发布时都会附上版本、文件说明和必要的来源信息；目前还没有正式发布的下载文件。",
-        learnMore:"了解平台", aboutKicker:"ABOUT JDW", aboutTitle:"关于 Jackson Digital World", aboutMissionTitle:"一个持续成长的个人项目",
-        aboutMission:"Jackson Digital World 是一个独立的数字作品平台，用来分享历史与地理学习内容、原创游戏构想、网页模拟器和其他数字创作。",
-        aboutNoticeTitle:"内容说明", aboutNotice:"本站为个人独立项目，并非官方教材或专业历史机构。资料会尽量注明来源；第三方商标、游戏与作品仍归其各自权利人所有。",
-        footerLine:"探索 · 学习 · 创造", footerRights:"独立数字作品平台"
-      },
-      en: {
-        navDiscover:"Discover", navProjects:"Projects", navDownloads:"Downloads", navAbout:"About", menu:"Menu",
-        eyebrow:"Independent digital project · 0.1.0", heroLine1:"Explore the world,", heroLine2:"create digital works.",
-        heroCopy:"Welcome to Jackson Digital World — a home for history, geography, games and digital creations. We start with small projects and keep learning, building and sharing.",
-        exploreButton:"Explore now", projectsButton:"View projects", heroNote:"Under construction · First edition",
-        discoverKicker:"DISCOVER", discoverTitle:"Explore the platform", discoverDesc:"From historical resources and maps to original games and digital tools. New content will be added over time.",
-        historyTitle:"History Archive", historyDesc:"Historical events, people, countries and learning resources.", geoTitle:"Geography & Maps", geoDesc:"World geography, historical borders and map projects.",
-        gamesTitle:"Game Center", gamesDesc:"Original games, simulators and projects in development.", downloadsTitle:"Downloads", downloadsDesc:"A library for published presentations, PDFs and project files.",
-        projectsKicker:"OUR WORK", projectsTitle:"Projects in progress", projectsDesc:"This section shows project ideas and progress. Unreleased projects will not have fake download or play buttons.",
-        projectWwii:"World War II History Resources", projectWwiiDesc:"Timeline, maps and educational presentations", projectXpDesc:"A browser-based Windows-style simulation experience",
-        projectPc:"PC Builder", projectPcDesc:"PC configuration and build simulation", projectFlight:"Flight Simulation Project", projectFlightDesc:"Ideas for aircraft, airports and cockpit experiences",
-        statusPlanning:"Planned", statusDev:"In development", downloadKicker:"DOWNLOAD LIBRARY", downloadTitle:"Find published projects here.",
-        downloadDesc:"The download area is being prepared. Published files will include a version, description and relevant source information. No files have been officially released yet.",
-        learnMore:"About the site", aboutKicker:"ABOUT JDW", aboutTitle:"About Jackson Digital World", aboutMissionTitle:"A growing personal project",
-        aboutMission:"Jackson Digital World is an independent digital project platform for history and geography resources, original game ideas, browser simulators and other digital creations.",
-        aboutNoticeTitle:"Content notice", aboutNotice:"This is an independent personal project, not an official textbook or professional historical institution. Sources will be provided where possible. Third-party names, games and works remain the property of their respective owners.",
-        footerLine:"Explore · Learn · Create", footerRights:"Independent digital project platform"
-      },
-      id: {
-        navDiscover:"Jelajahi", navProjects:"Proyek", navDownloads:"Unduhan", navAbout:"Tentang", menu:"Menu",
-        eyebrow:"Platform proyek digital independen · 0.1.0", heroLine1:"Jelajahi dunia,", heroLine2:"ciptakan karya digital.",
-        heroCopy:"Selamat datang di Jackson Digital World — tempat untuk sejarah, geografi, permainan, dan karya digital. Kami memulai dari proyek kecil dan terus belajar, membuat, serta berbagi.",
-        exploreButton:"Mulai jelajahi", projectsButton:"Lihat proyek", heroNote:"Sedang dibangun · Edisi pertama",
-        discoverKicker:"DISCOVER", discoverTitle:"Jelajahi isi platform", discoverDesc:"Dari sumber sejarah dan peta hingga permainan orisinal dan alat digital. Konten baru akan ditambahkan secara bertahap.",
-        historyTitle:"Arsip Sejarah", historyDesc:"Peristiwa sejarah, tokoh, negara, dan bahan belajar.", geoTitle:"Geografi & Peta", geoDesc:"Geografi dunia, perbatasan historis, dan proyek peta.",
-        gamesTitle:"Pusat Game", gamesDesc:"Game orisinal, simulator, dan proyek yang sedang dikembangkan.", downloadsTitle:"Unduhan", downloadsDesc:"Kumpulan presentasi, PDF, dan berkas proyek yang telah diterbitkan.",
-        projectsKicker:"OUR WORK", projectsTitle:"Proyek yang sedang dibuat", projectsDesc:"Bagian ini menampilkan arah dan kemajuan proyek. Proyek yang belum dirilis tidak akan diberi tombol unduh atau main palsu.",
-        projectWwii:"Materi Sejarah Perang Dunia II", projectWwiiDesc:"Linimasa sejarah, peta, dan presentasi pembelajaran", projectXpDesc:"Pengalaman simulasi bergaya Windows melalui browser",
-        projectPc:"PC Builder", projectPcDesc:"Simulasi konfigurasi dan perakitan komputer", projectFlight:"Proyek Simulator Penerbangan", projectFlightDesc:"Gagasan pesawat, bandara, dan pengalaman kokpit",
-        statusPlanning:"Direncanakan", statusDev:"Dalam pengembangan", downloadKicker:"DOWNLOAD LIBRARY", downloadTitle:"Karya yang dirilis akan tersedia di sini.",
-        downloadDesc:"Bagian unduhan sedang disiapkan. Setiap berkas yang dirilis akan dilengkapi versi, deskripsi, dan informasi sumber. Belum ada berkas yang resmi diterbitkan.",
-        learnMore:"Tentang situs", aboutKicker:"ABOUT JDW", aboutTitle:"Tentang Jackson Digital World", aboutMissionTitle:"Proyek pribadi yang terus berkembang",
-        aboutMission:"Jackson Digital World adalah platform proyek digital independen untuk berbagi bahan belajar sejarah dan geografi, ide game orisinal, simulator berbasis web, dan karya digital lainnya.",
-        aboutNoticeTitle:"Informasi konten", aboutNotice:"Situs ini adalah proyek pribadi independen, bukan buku pelajaran resmi atau lembaga sejarah profesional. Sumber akan dicantumkan jika memungkinkan. Merek, game, dan karya pihak ketiga tetap menjadi milik pemegang hak masing-masing.",
-        footerLine:"Jelajahi · Belajar · Berkarya", footerRights:"Platform proyek digital independen"
-      }
-    };
-    const languageSelect = document.getElementById('language');
-    const menuButton = document.getElementById('menuButton');
-    const navLinks = document.getElementById('navLinks');
-    function setLanguage(language) {
-      const dictionary = translations[language] || translations.zh;
-      document.documentElement.lang = language === 'zh' ? 'zh-CN' : language === 'id' ? 'id' : 'en';
-      document.querySelectorAll('[data-i18n]').forEach((element) => {
-        const key = element.getAttribute('data-i18n');
-        if (Object.prototype.hasOwnProperty.call(dictionary, key)) element.textContent = dictionary[key];
-      });
-      try { localStorage.setItem('jdw-language', language); } catch (_) { /* Storage may be unavailable; the page still works. */ }
+(() => {
+  'use strict';
+
+  const translations = {
+    zh: {
+      skip: '跳到主要内容', nav_home: '首页', nav_history: '历史', nav_geography: '地理', nav_games: '游戏', nav_downloads: '下载', nav_about: '关于', language_label: '语言',
+      hero_eyebrow: '个人数字空间 · 持续建设中', hero_title_a: '探索知识，', hero_title_b: '创造世界。', hero_subtitle: '一个汇集历史、地理、游戏与创意项目的数字空间。欢迎来到 Jackson Digital World。', hero_cta_primary: '探索项目', hero_cta_secondary: '了解 JDW', hero_meta: '独立创作 · 免费访问 · 持续更新',
+      search_kicker: '快速查找', search_title: '你想探索什么？', search_placeholder: '搜索历史、地理、游戏或项目……', footer_note: '让好奇心连接知识，让创意变成作品。', back_top: '返回顶部', footer_status: '网站持续建设中',
+      home_kicker: 'WELCOME TO JDW', home_title: '一个网站，多种探索方式。', home_desc: '从历史时间线到世界地理，从原创游戏到数字实验室。这里是 Jackson 的创意与知识基地。',
+      tile_history_title: '历史档案', tile_history_desc: '认识重要时代、文明与改变世界的事件。', tile_geo_title: '地理探索', tile_geo_desc: '从大陆、国家到地形与城市，认识我们的世界。', tile_games_title: '游戏实验室', tile_games_desc: '浏览正在构思、开发或展示中的个人游戏项目。', tile_open: '进入专区', featured_kicker: 'FEATURED PROJECTS', featured_title: '正在构建的世界', featured_desc: '以下项目会随着开发进展逐步完善。',
+      project_flight_title: '飞机模拟器', project_flight_desc: '以真实世界地图为灵感的飞行模拟项目，探索机场、城市与高山地形。', project_windows_title: 'Windows XP 重制版', project_windows_desc: '以经典 Windows XP 的视觉语言，重新构想现代桌面体验。', project_pvz_title: '植物大战僵尸 · 国量版', project_pvz_desc: '个人 PvZ 同人创作项目，拥有自己的关卡、植物与游戏设定。', project_backrooms_title: '后室世界观', project_backrooms_desc: '原创层级、组织设定与探索规则构成的个人世界观档案。', status_building: '建设中', status_concept: '构思中', status_archive: '设定档案', tags_flight: '模拟飞行', tags_map: '世界地图', tags_web: '网页项目', tags_windows: '桌面模拟', tags_pvz: '同人创作', tags_design: '关卡设计', tags_lore: '世界观', tags_writing: '资料整理', view_project: '查看项目介绍',
+      stat_sections: '内容专区', stat_languages: '界面语言', stat_cost: '访问费用', stat_free: '免费',
+      history_kicker: 'TIME & CIVILIZATION', history_title: '历史档案', history_desc: '历史不只是日期与名字，更是理解当今世界的一把钥匙。以下是网站的历史内容入口。', history_note: '本专区以学习与知识整理为目的。具体事件页面会标明时间、地点与资料来源；有争议的历史问题会尽量呈现不同观点。', history_ancient: '古代文明', history_ancient_desc: '探索古埃及、美索不达米亚、古希腊、古罗马与其他早期文明。', history_ww2: '第二次世界大战', history_ww2_desc: '按时间梳理战争的起因、主要战场、重要转折与战后影响。', history_cold: '冷战与现代世界', history_cold_desc: '了解战后国际秩序、科技竞赛、区域冲突与全球化发展。', history_timeline_title: '历史时间线示例', history_timeline_desc: '后续可在这里加入更详细的专题文章与互动时间线。', timeline_1914: '第一次世界大战', timeline_1914_desc: '欧洲危机升级为全球性战争，重塑了多个帝国与国际秩序。', timeline_1939: '第二次世界大战爆发', timeline_1939_desc: '德国入侵波兰后，欧洲战争全面爆发，随后扩展至全球。', timeline_1945: '第二次世界大战结束', timeline_1945_desc: '欧洲与亚洲战事相继结束，联合国成立，世界进入新的国际格局。', timeline_1991: '苏联解体', timeline_1991_desc: '冷战格局发生重大变化，多个独立国家出现。',
+      geo_kicker: 'OUR WORLD', geo_title: '地理探索', geo_desc: '从地球的自然环境到人类建设的城市，地理帮助我们理解世界如何彼此连接。', geo_asia: '亚洲', geo_asia_desc: '世界面积最大、人口最多的大洲，拥有多样的地形、气候与文化。', geo_europe: '欧洲', geo_europe_desc: '国家密集、历史联系深厚，地形包括平原、山脉与众多半岛。', geo_africa: '非洲', geo_africa_desc: '拥有撒哈拉沙漠、刚果盆地、东非高原等多样地理区域。', geo_americas: '美洲', geo_americas_desc: '从北极地区到亚马孙雨林，跨越多种气候带与地貌。', geo_oceania: '大洋洲', geo_oceania_desc: '由澳大利亚、新西兰及太平洋岛屿等地区组成。', geo_antarctica: '南极洲', geo_antarctica_desc: '以冰盖和极端环境著称，是地球重要的科学研究区域。', geo_places_title: '值得探索的地理主题', geo_mountains: '山脉与高峰', geo_mountains_desc: '喜马拉雅山脉、珠穆朗玛峰与世界主要山系。', geo_cities: '城市与海岸', geo_cities_desc: '旧金山、海湾城市、港口与沿海地貌。', geo_maps: '地图与边界', geo_maps_desc: '认识国家、首都、领土变化及地图表达方式。', geo_note: '地图与卫星影像属于第三方资料。未来若加入地图服务，将遵守相应平台的授权、署名与使用条款。',
+      games_kicker: 'PLAY & CREATE', games_title: '游戏实验室', games_desc: '这里展示个人游戏构想与制作进度。项目内容可能持续变化，开发状态以此页面的最新说明为准。', games_flight: '飞机模拟器', games_flight_desc: '飞行、导航与世界地图探索。规划中的重点包括飞机操控、机场场景、天气与飞行仪表。', games_xp: 'Windows XP 重制版', games_xp_desc: '在浏览器中体验经典桌面风格，逐步加入窗口、应用与经典小游戏。', games_pvz: '植物大战僵尸 · 国量版', games_pvz_desc: '个人二创世界，包含原创关卡设定、植物关系与货币系统。', games_backrooms: '后室探索档案', games_backrooms_desc: '整理原创层级、实体、组织与探索规则。', games_status_note: '项目卡片目前用于介绍与记录，不代表所有项目都已经发布可玩版本。',
+      downloads_kicker: 'FILES & RESOURCES', downloads_title: '下载中心', downloads_desc: '集中放置网站作者制作并愿意公开分享的文件。请留意每个文件的版本、格式与说明。', downloads_empty_title: '下载区正在整理中', downloads_empty_desc: '目前还没有正式发布的资源文件。后续可在网站的 downloads 文件夹中放入文件，再在这里添加对应的下载入口。', downloads_guide: '文件发布建议', downloads_guide_desc: '每个资源最好附带版本号、文件大小、支持平台和简短说明。请只分享自己制作或有权公开分享的文件。', downloads_readme: '下载区说明文件', downloads_readme_desc: '查看如何向 JDW 添加公开下载资源。', download_file: '下载说明',
+      about_kicker: 'ABOUT THIS WORLD', about_title: '关于 Jackson Digital World', about_desc: 'JDW 是一个个人数字项目，目标是把知识整理、创意作品与实验性网页集中在一个容易访问的地方。', about_main_title: '从一个网页，慢慢建设一个数字世界。', about_main_desc: 'Jackson Digital World（简称 JDW）是一个持续更新的个人网站。它会收录历史与地理内容、个人游戏项目、网页实验和可公开分享的资源。网站优先保持轻量、易访问，并尽量支持手机、平板与电脑。', about_value1: '好奇心驱动', about_value1_desc: '从感兴趣的问题开始探索。', about_value2: '原创与尊重', about_value2_desc: '尊重作品版权，清楚标注第三方资源。', about_value3: '持续改进', about_value3_desc: '逐步修复问题、增加内容与改善体验。', about_version: '当前版本', about_platform: '网站平台', about_platform_value: 'GitHub Pages（静态网页）', about_languages: '界面语言', about_contact_title: '联系与反馈', about_contact_desc: '发现错误或有改进建议时，可通过网站仓库的 Issues 功能提交反馈。请不要在公开反馈中留下个人隐私。',
+      no_results: '没有找到相关内容。试试其他关键词。', search_page: '页面', search_hint: '按 Enter 搜索', not_found: '页面不存在',
+    },
+    en: {
+      skip: 'Skip to main content', nav_home: 'Home', nav_history: 'History', nav_geography: 'Geography', nav_games: 'Games', nav_downloads: 'Downloads', nav_about: 'About', language_label: 'Language',
+      hero_eyebrow: 'PERSONAL DIGITAL SPACE · IN PROGRESS', hero_title_a: 'Explore knowledge,', hero_title_b: 'create worlds.', hero_subtitle: 'A digital space for history, geography, games and creative projects. Welcome to Jackson Digital World.', hero_cta_primary: 'Explore projects', hero_cta_secondary: 'About JDW', hero_meta: 'Independent creation · Free access · Ongoing updates',
+      search_kicker: 'QUICK SEARCH', search_title: 'What will you explore?', search_placeholder: 'Search history, geography, games or projects…', footer_note: 'Let curiosity connect knowledge, and turn ideas into creations.', back_top: 'Back to top', footer_status: 'Website under continuous development',
+      home_kicker: 'WELCOME TO JDW', home_title: 'One website. Many ways to explore.', home_desc: 'From historical timelines to world geography, from original games to digital experiments. This is Jackson’s base for creativity and knowledge.',
+      tile_history_title: 'History Archive', tile_history_desc: 'Discover major eras, civilizations and events that changed the world.', tile_geo_title: 'Geography', tile_geo_desc: 'Explore continents, countries, landforms and cities.', tile_games_title: 'Game Lab', tile_games_desc: 'Browse personal game projects in concept, development or presentation.', tile_open: 'Explore section', featured_kicker: 'FEATURED PROJECTS', featured_title: 'Worlds in progress', featured_desc: 'These projects will grow as development continues.',
+      project_flight_title: 'Flight Simulator', project_flight_desc: 'A flight simulation project inspired by real-world maps, airports, cities and mountain terrain.', project_windows_title: 'Windows XP Remastered', project_windows_desc: 'A modern desktop experience reimagined through the visual language of classic Windows XP.', project_pvz_title: 'Plants vs. Zombies · Guoliang Edition', project_pvz_desc: 'A personal PvZ fan project with its own levels, plants and game concepts.', project_backrooms_title: 'Backrooms Universe', project_backrooms_desc: 'A personal archive of original levels, groups, entities and exploration rules.', status_building: 'IN PROGRESS', status_concept: 'IN CONCEPT', status_archive: 'LORE ARCHIVE', tags_flight: 'Flight sim', tags_map: 'World map', tags_web: 'Web project', tags_windows: 'Desktop sim', tags_pvz: 'Fan project', tags_design: 'Level design', tags_lore: 'Worldbuilding', tags_writing: 'Documentation', view_project: 'Project details',
+      stat_sections: 'Content sections', stat_languages: 'Interface languages', stat_cost: 'Access', stat_free: 'Free',
+      history_kicker: 'TIME & CIVILIZATION', history_title: 'History Archive', history_desc: 'History is more than dates and names. It is a key to understanding the world today.', history_note: 'This section is for learning and knowledge organization. Detailed articles will identify dates, locations and sources; debated topics will aim to present different perspectives.', history_ancient: 'Ancient Civilizations', history_ancient_desc: 'Explore ancient Egypt, Mesopotamia, Greece, Rome and other early civilizations.', history_ww2: 'World War II', history_ww2_desc: 'Follow the causes, major theatres, turning points and aftermath of the war.', history_cold: 'Cold War & Modern World', history_cold_desc: 'Learn about the post-war order, technology competition, regional conflicts and globalization.', history_timeline_title: 'Timeline preview', history_timeline_desc: 'More detailed articles and interactive timelines can be added here.', timeline_1914: 'World War I', timeline_1914_desc: 'A crisis in Europe escalated into a global war and reshaped empires and international relations.', timeline_1939: 'World War II begins', timeline_1939_desc: 'Germany’s invasion of Poland marked the outbreak of war in Europe, which later became global.', timeline_1945: 'World War II ends', timeline_1945_desc: 'The war in Europe and Asia came to an end; the United Nations was established and a new world order emerged.', timeline_1991: 'Dissolution of the Soviet Union', timeline_1991_desc: 'The Cold War order changed dramatically as several independent states emerged.',
+      geo_kicker: 'OUR WORLD', geo_title: 'Geography', geo_desc: 'From natural environments to human-built cities, geography helps us understand how the world connects.', geo_asia: 'Asia', geo_asia_desc: 'The largest and most populous continent, with diverse landscapes, climates and cultures.', geo_europe: 'Europe', geo_europe_desc: 'A region of closely connected histories, many countries, plains, mountains and peninsulas.', geo_africa: 'Africa', geo_africa_desc: 'Home to diverse regions including the Sahara, Congo Basin and East African Highlands.', geo_americas: 'The Americas', geo_americas_desc: 'Stretching from Arctic regions to the Amazon rainforest across many climate zones.', geo_oceania: 'Oceania', geo_oceania_desc: 'Includes Australia, New Zealand and the islands of the Pacific.', geo_antarctica: 'Antarctica', geo_antarctica_desc: 'Known for its ice sheet and extreme environment; an important region for scientific research.', geo_places_title: 'Geography topics to explore', geo_mountains: 'Mountains & peaks', geo_mountains_desc: 'The Himalayas, Mount Everest and the world’s major mountain ranges.', geo_cities: 'Cities & coasts', geo_cities_desc: 'San Francisco, bay cities, ports and coastal landforms.', geo_maps: 'Maps & borders', geo_maps_desc: 'Countries, capitals, territories and how maps represent the world.', geo_note: 'Maps and satellite imagery belong to third parties. Any future map integration must follow the relevant licensing, attribution and usage terms.',
+      games_kicker: 'PLAY & CREATE', games_title: 'Game Lab', games_desc: 'A showcase of personal game concepts and development notes. Project details may change as work progresses.', games_flight: 'Flight Simulator', games_flight_desc: 'Flight, navigation and exploration of a world map. Planned areas include aircraft controls, airports, weather and flight instruments.', games_xp: 'Windows XP Remastered', games_xp_desc: 'Experience a classic desktop look in the browser, with windows, apps and retro mini-games added over time.', games_pvz: 'Plants vs. Zombies · Guoliang Edition', games_pvz_desc: 'A personal fan-created world with original level concepts, plant relationships and currency systems.', games_backrooms: 'Backrooms Explorer Archive', games_backrooms_desc: 'A collection of original levels, entities, groups and exploration rules.', games_status_note: 'These cards introduce and track projects; they do not mean every project already has a playable release.',
+      downloads_kicker: 'FILES & RESOURCES', downloads_title: 'Downloads', downloads_desc: 'A home for files created by the site owner and intentionally shared publicly. Check each file’s version, format and notes.', downloads_empty_title: 'The downloads area is being organized', downloads_empty_desc: 'No public resources have been released here yet. Add files to the site’s downloads folder, then create matching download links on this page.', downloads_guide: 'Publishing checklist', downloads_guide_desc: 'Include a version number, file size, supported platforms and a short description. Only share files you created or have permission to redistribute.', downloads_readme: 'Downloads guide', downloads_readme_desc: 'How to add public download resources to JDW.', download_file: 'Download guide',
+      about_kicker: 'ABOUT THIS WORLD', about_title: 'About Jackson Digital World', about_desc: 'JDW is a personal digital project bringing knowledge, creative work and experimental web pages together in one accessible place.', about_main_title: 'One web page at a time, building a digital world.', about_main_desc: 'Jackson Digital World (JDW) is an evolving personal website. It will collect history and geography content, personal game projects, web experiments and resources that can be shared publicly. The site aims to stay lightweight and work across phones, tablets and computers.', about_value1: 'Curiosity-led', about_value1_desc: 'Start exploring with questions that matter to you.', about_value2: 'Originality & respect', about_value2_desc: 'Respect copyright and identify third-party resources clearly.', about_value3: 'Continuous improvement', about_value3_desc: 'Fix issues, add content and improve the experience step by step.', about_version: 'Current version', about_platform: 'Website platform', about_platform_value: 'GitHub Pages (static site)', about_languages: 'Interface languages', about_contact_title: 'Feedback', about_contact_desc: 'Report an issue or suggestion through the repository’s Issues feature. Do not post private personal information in public feedback.',
+      no_results: 'No matching content. Try another keyword.', search_page: 'Page', search_hint: 'Press Enter to search', not_found: 'Page not found',
+    },
+    id: {
+      skip: 'Lewati ke konten utama', nav_home: 'Beranda', nav_history: 'Sejarah', nav_geography: 'Geografi', nav_games: 'Game', nav_downloads: 'Unduhan', nav_about: 'Tentang', language_label: 'Bahasa',
+      hero_eyebrow: 'RUANG DIGITAL PRIBADI · SEDANG DIBANGUN', hero_title_a: 'Jelajahi ilmu,', hero_title_b: 'ciptakan dunia.', hero_subtitle: 'Ruang digital untuk sejarah, geografi, game, dan proyek kreatif. Selamat datang di Jackson Digital World.', hero_cta_primary: 'Jelajahi proyek', hero_cta_secondary: 'Tentang JDW', hero_meta: 'Kreasi mandiri · Akses gratis · Terus diperbarui',
+      search_kicker: 'PENCARIAN CEPAT', search_title: 'Apa yang ingin kamu jelajahi?', search_placeholder: 'Cari sejarah, geografi, game, atau proyek…', footer_note: 'Biarkan rasa ingin tahu menghubungkan pengetahuan dan mengubah ide menjadi karya.', back_top: 'Kembali ke atas', footer_status: 'Situs terus dikembangkan',
+      home_kicker: 'SELAMAT DATANG DI JDW', home_title: 'Satu situs, banyak cara untuk menjelajah.', home_desc: 'Dari linimasa sejarah hingga geografi dunia, dari game orisinal hingga eksperimen digital. Inilah ruang kreativitas dan pengetahuan Jackson.',
+      tile_history_title: 'Arsip Sejarah', tile_history_desc: 'Kenali era, peradaban, dan peristiwa penting yang mengubah dunia.', tile_geo_title: 'Jelajah Geografi', tile_geo_desc: 'Jelajahi benua, negara, bentang alam, dan kota.', tile_games_title: 'Lab Game', tile_games_desc: 'Lihat proyek game pribadi yang sedang dirancang atau dikembangkan.', tile_open: 'Buka bagian', featured_kicker: 'PROYEK UNGGULAN', featured_title: 'Dunia yang sedang dibangun', featured_desc: 'Proyek-proyek ini akan berkembang seiring proses pengembangan.',
+      project_flight_title: 'Simulator Pesawat', project_flight_desc: 'Proyek simulasi penerbangan yang terinspirasi peta dunia nyata, bandara, kota, dan pegunungan.', project_windows_title: 'Windows XP Remastered', project_windows_desc: 'Pengalaman desktop modern yang dirancang ulang dengan gaya visual Windows XP klasik.', project_pvz_title: 'Plants vs. Zombies · Edisi Guoliang', project_pvz_desc: 'Proyek fan-made PvZ pribadi dengan level, tanaman, dan konsep permainan sendiri.', project_backrooms_title: 'Semesta Backrooms', project_backrooms_desc: 'Arsip pribadi berisi level orisinal, kelompok, entitas, dan aturan eksplorasi.', status_building: 'SEDANG DIBANGUN', status_concept: 'KONSEP', status_archive: 'ARSIP LORE', tags_flight: 'Simulasi terbang', tags_map: 'Peta dunia', tags_web: 'Proyek web', tags_windows: 'Simulasi desktop', tags_pvz: 'Proyek penggemar', tags_design: 'Desain level', tags_lore: 'Worldbuilding', tags_writing: 'Dokumentasi', view_project: 'Detail proyek',
+      stat_sections: 'Bagian konten', stat_languages: 'Bahasa antarmuka', stat_cost: 'Akses', stat_free: 'Gratis',
+      history_kicker: 'WAKTU & PERADABAN', history_title: 'Arsip Sejarah', history_desc: 'Sejarah bukan hanya tanggal dan nama; sejarah membantu kita memahami dunia masa kini.', history_note: 'Bagian ini bertujuan untuk pembelajaran dan pengumpulan pengetahuan. Artikel mendatang akan mencantumkan waktu, lokasi, dan sumber; topik yang diperdebatkan akan berusaha menampilkan berbagai sudut pandang.', history_ancient: 'Peradaban Kuno', history_ancient_desc: 'Jelajahi Mesir Kuno, Mesopotamia, Yunani, Roma, dan peradaban awal lainnya.', history_ww2: 'Perang Dunia II', history_ww2_desc: 'Pelajari penyebab, medan perang utama, titik balik, dan dampak setelah perang.', history_cold: 'Perang Dingin & Dunia Modern', history_cold_desc: 'Kenali tatanan pascaperang, persaingan teknologi, konflik regional, dan globalisasi.', history_timeline_title: 'Pratinjau linimasa', history_timeline_desc: 'Artikel rinci dan linimasa interaktif dapat ditambahkan di sini.', timeline_1914: 'Perang Dunia I', timeline_1914_desc: 'Krisis di Eropa berkembang menjadi perang global dan mengubah sejumlah imperium serta hubungan internasional.', timeline_1939: 'Perang Dunia II dimulai', timeline_1939_desc: 'Invasi Jerman ke Polandia menandai pecahnya perang di Eropa, yang kemudian meluas ke seluruh dunia.', timeline_1945: 'Perang Dunia II berakhir', timeline_1945_desc: 'Perang di Eropa dan Asia berakhir; PBB dibentuk dan tatanan dunia baru mulai muncul.', timeline_1991: 'Pembubaran Uni Soviet', timeline_1991_desc: 'Tatanan Perang Dingin berubah besar dan beberapa negara merdeka muncul.',
+      geo_kicker: 'DUNIA KITA', geo_title: 'Geografi', geo_desc: 'Dari lingkungan alam hingga kota buatan manusia, geografi membantu kita memahami hubungan antarwilayah.', geo_asia: 'Asia', geo_asia_desc: 'Benua terbesar dan terpadat, dengan bentang alam, iklim, dan budaya yang beragam.', geo_europe: 'Eropa', geo_europe_desc: 'Wilayah dengan sejarah yang saling terkait, banyak negara, dataran, pegunungan, dan semenanjung.', geo_africa: 'Afrika', geo_africa_desc: 'Memiliki wilayah beragam seperti Gurun Sahara, Cekungan Kongo, dan Dataran Tinggi Afrika Timur.', geo_americas: 'Amerika', geo_americas_desc: 'Membentang dari kawasan Arktik hingga hutan hujan Amazon dengan banyak zona iklim.', geo_oceania: 'Oseania', geo_oceania_desc: 'Mencakup Australia, Selandia Baru, dan kepulauan Pasifik.', geo_antarctica: 'Antarktika', geo_antarctica_desc: 'Dikenal dengan lapisan es dan lingkungan ekstrem; penting bagi penelitian ilmiah.', geo_places_title: 'Topik geografi untuk dijelajahi', geo_mountains: 'Pegunungan & puncak', geo_mountains_desc: 'Himalaya, Gunung Everest, dan rangkaian pegunungan utama dunia.', geo_cities: 'Kota & pesisir', geo_cities_desc: 'San Francisco, kota teluk, pelabuhan, dan bentang pesisir.', geo_maps: 'Peta & perbatasan', geo_maps_desc: 'Negara, ibu kota, wilayah, dan cara peta menggambarkan dunia.', geo_note: 'Peta dan citra satelit merupakan milik pihak ketiga. Integrasi peta di masa depan harus mengikuti lisensi, atribusi, dan ketentuan penggunaan terkait.',
+      games_kicker: 'BERMAIN & BERKREASI', games_title: 'Lab Game', games_desc: 'Menampilkan ide game pribadi dan catatan pengembangannya. Detail proyek dapat berubah seiring proses pengerjaan.', games_flight: 'Simulator Pesawat', games_flight_desc: 'Penerbangan, navigasi, dan eksplorasi peta dunia. Rencana fitur mencakup kendali pesawat, bandara, cuaca, dan instrumen penerbangan.', games_xp: 'Windows XP Remastered', games_xp_desc: 'Rasakan gaya desktop klasik di browser, dengan jendela, aplikasi, dan mini-game retro yang ditambahkan bertahap.', games_pvz: 'Plants vs. Zombies · Edisi Guoliang', games_pvz_desc: 'Dunia fan-made pribadi dengan konsep level, hubungan tanaman, dan sistem mata uang orisinal.', games_backrooms: 'Arsip Penjelajahan Backrooms', games_backrooms_desc: 'Kumpulan level, entitas, kelompok, dan aturan eksplorasi orisinal.', games_status_note: 'Kartu ini memperkenalkan dan mencatat proyek; bukan berarti semua proyek sudah memiliki versi yang dapat dimainkan.',
+      downloads_kicker: 'FILE & SUMBER DAYA', downloads_title: 'Pusat Unduhan', downloads_desc: 'Tempat untuk file buatan pemilik situs yang memang ingin dibagikan secara publik. Periksa versi, format, dan keterangannya.', downloads_empty_title: 'Bagian unduhan sedang disiapkan', downloads_empty_desc: 'Belum ada sumber daya publik yang dirilis di sini. Tambahkan file ke folder downloads situs, lalu buat tautan unduhan yang sesuai di halaman ini.', downloads_guide: 'Panduan publikasi file', downloads_guide_desc: 'Sertakan nomor versi, ukuran file, platform yang didukung, dan deskripsi singkat. Bagikan hanya file buatan sendiri atau yang boleh didistribusikan ulang.', downloads_readme: 'Panduan bagian unduhan', downloads_readme_desc: 'Cara menambahkan file unduhan publik ke JDW.', download_file: 'Unduh panduan',
+      about_kicker: 'TENTANG DUNIA INI', about_title: 'Tentang Jackson Digital World', about_desc: 'JDW adalah proyek digital pribadi yang menyatukan pengetahuan, karya kreatif, dan eksperimen web dalam satu tempat yang mudah diakses.', about_main_title: 'Selangkah demi selangkah, membangun dunia digital.', about_main_desc: 'Jackson Digital World (JDW) adalah situs pribadi yang terus berkembang. Situs ini akan memuat konten sejarah dan geografi, proyek game pribadi, eksperimen web, serta sumber daya yang dapat dibagikan secara publik. Situs dirancang agar ringan dan dapat digunakan di ponsel, tablet, maupun komputer.', about_value1: 'Didorong rasa ingin tahu', about_value1_desc: 'Mulai menjelajah dari pertanyaan yang menarik.', about_value2: 'Orisinalitas & rasa hormat', about_value2_desc: 'Hormati hak cipta dan beri keterangan jelas untuk sumber pihak ketiga.', about_value3: 'Perbaikan berkelanjutan', about_value3_desc: 'Perbaiki masalah, tambah konten, dan tingkatkan pengalaman secara bertahap.', about_version: 'Versi saat ini', about_platform: 'Platform situs', about_platform_value: 'GitHub Pages (situs statis)', about_languages: 'Bahasa antarmuka', about_contact_title: 'Masukan', about_contact_desc: 'Laporkan masalah atau saran melalui fitur Issues di repositori. Jangan cantumkan informasi pribadi di masukan publik.',
+      no_results: 'Tidak ada hasil yang cocok. Coba kata kunci lain.', search_page: 'Halaman', search_hint: 'Tekan Enter untuk mencari', not_found: 'Halaman tidak ditemukan',
     }
-    let savedLanguage = 'zh';
-    try { savedLanguage = localStorage.getItem('jdw-language') || 'zh'; } catch (_) { /* Use Chinese by default. */ }
-    if (!translations[savedLanguage]) savedLanguage = 'zh';
-    languageSelect.value = savedLanguage;
-    setLanguage(savedLanguage);
-    languageSelect.addEventListener('change', (event) => setLanguage(event.target.value));
-    menuButton.addEventListener('click', () => {
-      const isOpen = navLinks.classList.toggle('open');
-      menuButton.setAttribute('aria-expanded', String(isOpen));
+  };
+
+  const pages = ['home', 'history', 'geography', 'games', 'downloads', 'about'];
+  const pageLabelKeys = { home: 'nav_home', history: 'nav_history', geography: 'nav_geography', games: 'nav_games', downloads: 'nav_downloads', about: 'nav_about' };
+  let language = localStorage.getItem('jdw-language') || 'zh';
+  let currentPage = 'home';
+  let darkMode = localStorage.getItem('jdw-theme') === 'dark';
+
+  const t = (key) => (translations[language] && translations[language][key]) || translations.en[key] || key;
+  const el = (tag, className, content = '') => `<${tag}${className ? ` class="${className}"` : ''}>${content}</${tag}>`;
+
+  function sectionHeading(kicker, title, desc) {
+    return `<div class="section-heading"><div><div class="section-label">${t(kicker)}</div><h2>${t(title)}</h2></div><p>${t(desc)}</p></div>`;
+  }
+
+  function featureCard(index, code, title, desc, page, primary = false) {
+    return `<article class="feature-card ${primary ? 'primary-feature' : ''}"><span class="card-index">${index} / 06</span><span class="card-symbol">${code}</span><h3>${t(title)}</h3><p>${t(desc)}</p><button class="card-link" data-page="${page}">${t('tile_open')} <b>↗</b></button></article>`;
+  }
+
+  function projectCard(code, title, desc, status, tags, key) {
+    return `<article class="project-card"><div class="project-top"><span class="project-code">${code}</span><span class="status ${status === 'status_building' ? 'active' : ''}">${t(status)}</span></div><h3>${t(title)}</h3><p>${t(desc)}</p><div class="project-tags">${tags.map(tag => `<span>${t(tag)}</span>`).join('')}</div><button class="text-link" data-page="games">${t('view_project')} <span>↗</span></button></article>`;
+  }
+
+  function infoCard(label, title, desc) {
+    return `<article class="info-card"><span class="mini-label">${label}</span><h3>${t(title)}</h3><p>${t(desc)}</p></article>`;
+  }
+
+  function renderHome() {
+    return `${sectionHeading('home_kicker', 'home_title', 'home_desc')}
+      <div class="feature-grid">
+        ${featureCard('01', 'HIS', 'tile_history_title', 'tile_history_desc', 'history', true)}
+        ${featureCard('02', 'GEO', 'tile_geo_title', 'tile_geo_desc', 'geography')}
+        ${featureCard('03', 'PLAY', 'tile_games_title', 'tile_games_desc', 'games')}
+      </div>
+      <div class="section-spacer"></div>
+      ${sectionHeading('featured_kicker', 'featured_title', 'featured_desc')}
+      <div class="project-grid">
+        ${projectCard('FLY', 'project_flight_title', 'project_flight_desc', 'status_building', ['tags_flight', 'tags_map'], 'flight')}
+        ${projectCard('XP', 'project_windows_title', 'project_windows_desc', 'status_building', ['tags_windows', 'tags_web'], 'windows')}
+        ${projectCard('PVZ', 'project_pvz_title', 'project_pvz_desc', 'status_concept', ['tags_pvz', 'tags_design'], 'pvz')}
+      </div>
+      <div class="stats-strip"><div class="stat-item"><span class="stat-number">06</span><span class="stat-label">${t('stat_sections')}</span></div><div class="stat-item"><span class="stat-number">03</span><span class="stat-label">${t('stat_languages')}</span></div><div class="stat-item"><span class="stat-number">0</span><span class="stat-label">${t('stat_cost')} · ${t('stat_free')}</span></div></div>`;
+  }
+
+  function renderHistory() {
+    const timeline = [
+      ['1914', 'timeline_1914'], ['1939', 'timeline_1939'], ['1945', 'timeline_1945'], ['1991', 'timeline_1991']
+    ];
+    return `${sectionHeading('history_kicker', 'history_title', 'history_desc')}
+      <div class="info-grid">${infoCard('01 / ANCIENT', 'history_ancient', 'history_ancient_desc')}${infoCard('02 / 1939–1945', 'history_ww2', 'history_ww2_desc')}${infoCard('03 / 1945–TODAY', 'history_cold', 'history_cold_desc')}</div>
+      <div class="section-spacer"></div>
+      ${sectionHeading('history_kicker', 'history_timeline_title', 'history_timeline_desc')}
+      <div class="timeline">${timeline.map(([year, key]) => `<article class="timeline-item"><span class="timeline-year">${year}</span><h3>${t(key)}</h3><p>${t(`${key}_desc`)}</p></article>`).join('')}</div>
+      <div class="note-panel">${t('history_note')}</div>`;
+  }
+
+  function renderGeography() {
+    const regions = [
+      ['01 / CONTINENT', 'geo_asia', 'geo_asia_desc'], ['02 / CONTINENT', 'geo_europe', 'geo_europe_desc'], ['03 / CONTINENT', 'geo_africa', 'geo_africa_desc'],
+      ['04 / CONTINENT', 'geo_americas', 'geo_americas_desc'], ['05 / REGION', 'geo_oceania', 'geo_oceania_desc'], ['06 / CONTINENT', 'geo_antarctica', 'geo_antarctica_desc']
+    ];
+    return `${sectionHeading('geo_kicker', 'geo_title', 'geo_desc')}
+      <div class="info-grid">${regions.map(([label, title, desc]) => infoCard(label, title, desc)).join('')}</div>
+      <div class="section-spacer"></div>
+      ${sectionHeading('geo_kicker', 'geo_places_title', 'geo_desc')}
+      <div class="info-grid">${infoCard('MOUNTAIN SYSTEMS', 'geo_mountains', 'geo_mountains_desc')}${infoCard('URBAN GEOGRAPHY', 'geo_cities', 'geo_cities_desc')}${infoCard('CARTOGRAPHY', 'geo_maps', 'geo_maps_desc')}</div>
+      <div class="note-panel">${t('geo_note')}</div>`;
+  }
+
+  function renderGames() {
+    return `${sectionHeading('games_kicker', 'games_title', 'games_desc')}
+      <div class="project-grid">
+        ${projectCard('FLY', 'games_flight', 'games_flight_desc', 'status_building', ['tags_flight', 'tags_map'], 'flight')}
+        ${projectCard('XP', 'games_xp', 'games_xp_desc', 'status_building', ['tags_windows', 'tags_web'], 'windows')}
+        ${projectCard('PVZ', 'games_pvz', 'games_pvz_desc', 'status_concept', ['tags_pvz', 'tags_design'], 'pvz')}
+        ${projectCard('BKR', 'games_backrooms', 'games_backrooms_desc', 'status_archive', ['tags_lore', 'tags_writing'], 'backrooms')}
+      </div>
+      <div class="note-panel">${t('games_status_note')}</div>`;
+  }
+
+  function renderDownloads() {
+    return `${sectionHeading('downloads_kicker', 'downloads_title', 'downloads_desc')}
+      <div class="empty-download"><div class="download-icon">↓</div><h3>${t('downloads_empty_title')}</h3><p>${t('downloads_empty_desc')}</p></div>
+      <div class="section-spacer" style="height:22px"></div>
+      ${infoCard('PUBLISHING NOTES', 'downloads_guide', 'downloads_guide_desc')}
+      <a class="download-row" href="data:text/plain;charset=utf-8,JACKSON%20DIGITAL%20WORLD%20%E2%80%94%20DOWNLOADS%20AREA%0A%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%0A%0AThis%20folder%20is%20reserved%20for%20files%20that%20the%20site%20owner%20has%20created%20and%20is%20allowed%20to%20share%20publicly.%0A%0ATo%20publish%20a%20download%3A%0A1.%20Put%20the%20file%20in%20this%20folder%20%28or%20a%20clearly%20named%20subfolder%29.%0A2.%20Add%20a%20download%20entry%20to%20the%20Downloads%20section%20in%20assets/js/app.js.%0A3.%20Include%20a%20version%20number%2C%20file%20format%2C%20approximate%20file%20size%2C%20supported%20platform%2C%20and%20a%20short%20description.%0A4.%20Check%20that%20the%20file%20opens%20correctly%20and%20that%20you%20have%20permission%20to%20redistribute%20it.%0A%0ASuggested%20filename%20format%3A%0AProjectName_Version_Language.ext%0AExample%3A%0AJDW_Guide_1.0.0_EN.pdf%0A%0ADo%20not%20upload%20private%20files%2C%20passwords%2C%20personal%20information%2C%20or%20copyrighted%20files%20that%20you%20do%20not%20have%20permission%20to%20distribute.%0A" download="JDW_Downloads_Guide.txt"><span class="download-name"><span class="file-badge">TXT</span><span><strong>${t('downloads_readme')}</strong><small>${t('downloads_readme_desc')}</small></span></span><span class="text-link">${t('download_file')} ↗</span></a>`;
+  }
+
+  function renderAbout() {
+    return `${sectionHeading('about_kicker', 'about_title', 'about_desc')}
+      <div class="about-layout"><article class="about-main"><div class="section-label">JACKSON DIGITAL WORLD / 2026</div><h3>${t('about_main_title')}</h3><p>${t('about_main_desc')}</p></article>
+      <div class="about-side">${infoCard('01 / PRINCIPLE', 'about_value1', 'about_value1_desc')}${infoCard('02 / PRINCIPLE', 'about_value2', 'about_value2_desc')}${infoCard('03 / PRINCIPLE', 'about_value3', 'about_value3_desc')}</div></div>
+      <div class="section-spacer" style="height:28px"></div>
+      <div class="info-grid"><article class="info-card"><span class="mini-label">VERSION</span><h3>${t('about_version')}</h3><p>V0.2.0 · Digital World Expansion</p></article><article class="info-card"><span class="mini-label">PLATFORM</span><h3>${t('about_platform')}</h3><p>${t('about_platform_value')}</p></article><article class="info-card"><span class="mini-label">LANGUAGE</span><h3>${t('about_languages')}</h3><p>中文 · English · Bahasa Indonesia</p></article></div>
+      <div class="note-panel"><strong>${t('about_contact_title')}：</strong>${t('about_contact_desc')}</div>`;
+  }
+
+  const renderers = { home: renderHome, history: renderHistory, geography: renderGeography, games: renderGames, downloads: renderDownloads, about: renderAbout };
+
+  function setPage(page, updateHash = true) {
+    if (!pages.includes(page)) page = 'home';
+    currentPage = page;
+    document.getElementById('pageContent').innerHTML = renderers[page]();
+    document.querySelectorAll('[data-page]').forEach(btn => btn.classList.toggle('active', btn.classList.contains('nav-link') && btn.dataset.page === page));
+    document.querySelectorAll('.nav-link').forEach(btn => btn.classList.toggle('active', btn.dataset.page === page));
+    if (updateHash) history.replaceState(null, '', `#${page}`);
+    document.getElementById('mainNav').classList.remove('open');
+    document.getElementById('menuToggle').setAttribute('aria-expanded', 'false');
+  }
+
+  function applyLanguage() {
+    document.documentElement.lang = language === 'zh' ? 'zh-CN' : language === 'id' ? 'id' : 'en';
+    document.querySelectorAll('[data-i18n]').forEach(node => {
+      const key = node.dataset.i18n;
+      if (translations[language][key]) node.textContent = translations[language][key];
     });
-    navLinks.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
-      navLinks.classList.remove('open');
-      menuButton.setAttribute('aria-expanded', 'false');
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(node => {
+      const key = node.dataset.i18nPlaceholder;
+      if (translations[language][key]) node.placeholder = translations[language][key];
+    });
+    document.getElementById('languageSelect').value = language;
+    setPage(currentPage, false);
+    document.title = language === 'zh' ? 'Jackson Digital World — 探索知识，创造世界' : language === 'id' ? 'Jackson Digital World — Jelajahi dan Ciptakan' : 'Jackson Digital World — Explore and Create';
+    renderSearchResults('');
+  }
+
+  function setTheme() {
+    document.body.classList.toggle('dark-theme', darkMode);
+    document.body.classList.toggle('light-theme', !darkMode);
+    localStorage.setItem('jdw-theme', darkMode ? 'dark' : 'light');
+    document.getElementById('themeToggle').setAttribute('aria-label', darkMode ? 'Switch to light theme' : 'Switch to dark theme');
+  }
+
+  const searchable = [
+    { page: 'history', keys: ['history_title','history_ancient','history_ww2','history_cold','timeline_1914','timeline_1939','timeline_1945','timeline_1991'] },
+    { page: 'geography', keys: ['geo_title','geo_asia','geo_europe','geo_africa','geo_americas','geo_oceania','geo_antarctica','geo_mountains','geo_cities','geo_maps'] },
+    { page: 'games', keys: ['games_title','games_flight','games_xp','games_pvz','games_backrooms','project_flight_title','project_windows_title','project_pvz_title'] },
+    { page: 'downloads', keys: ['downloads_title','downloads_guide','downloads_readme'] },
+    { page: 'about', keys: ['about_title','about_main_title','about_contact_title'] }
+  ];
+
+  function renderSearchResults(query) {
+    const panel = document.getElementById('searchResults');
+    if (!query.trim()) { panel.hidden = true; panel.innerHTML = ''; return; }
+    const q = query.trim().toLocaleLowerCase();
+    const matches = [];
+    searchable.forEach(group => group.keys.forEach(key => {
+      const label = t(key);
+      const otherLang = ['zh','en','id'].map(lang => translations[lang][key] || '').join(' ').toLocaleLowerCase();
+      if (`${label} ${otherLang}`.toLocaleLowerCase().includes(q)) matches.push({ page: group.page, label });
     }));
+    const unique = matches.filter((item, index) => matches.findIndex(x => x.page === item.page && x.label === item.label) === index).slice(0, 7);
+    panel.innerHTML = unique.length ? unique.map(item => `<button class="search-result" data-result-page="${item.page}"><span>${item.label}</span><small>${t(pageLabelKeys[item.page])} ↗</small></button>`).join('') : `<div class="no-results">${t('no_results')}</div>`;
+    panel.hidden = false;
+  }
+
+  document.addEventListener('click', event => {
+    const pageButton = event.target.closest('[data-page]');
+    const pageLink = event.target.closest('[data-page-link]');
+    const resultButton = event.target.closest('[data-result-page]');
+    if (pageButton) setPage(pageButton.dataset.page);
+    if (pageLink) { event.preventDefault(); setPage(pageLink.dataset.pageLink); }
+    if (resultButton) { setPage(resultButton.dataset.resultPage); document.getElementById('searchResults').hidden = true; document.getElementById('siteSearch').value = ''; }
+  });
+
+  document.getElementById('languageSelect').addEventListener('change', event => {
+    language = event.target.value;
+    localStorage.setItem('jdw-language', language);
+    applyLanguage();
+  });
+  document.getElementById('themeToggle').addEventListener('click', () => { darkMode = !darkMode; setTheme(); });
+  document.getElementById('siteSearch').addEventListener('input', event => renderSearchResults(event.target.value));
+  document.getElementById('siteSearch').addEventListener('keydown', event => {
+    if (event.key === 'Enter') {
+      const first = document.querySelector('.search-result');
+      if (first) first.click();
+      else if (event.target.value.trim()) renderSearchResults(event.target.value);
+    }
+    if (event.key === 'Escape') { document.getElementById('searchResults').hidden = true; event.target.blur(); }
+  });
+  document.addEventListener('click', event => {
+    if (!event.target.closest('.search-box-wrap')) document.getElementById('searchResults').hidden = true;
+  });
+  document.getElementById('menuToggle').addEventListener('click', () => {
+    const nav = document.getElementById('mainNav');
+    nav.classList.toggle('open');
+    document.getElementById('menuToggle').setAttribute('aria-expanded', nav.classList.contains('open') ? 'true' : 'false');
+  });
+  document.getElementById('backTop').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  setTheme();
+  const initialPage = location.hash.replace('#', '');
+  currentPage = pages.includes(initialPage) ? initialPage : 'home';
+  applyLanguage();
+  setPage(currentPage, false);
+})();
+
   </script>
 </body>
-  </html>
+</html>
